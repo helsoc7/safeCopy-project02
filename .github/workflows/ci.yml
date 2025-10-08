@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simple-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make executable
+        run: chmod +x safeCopy.sh tests.sh
+
+      - name: ShellCheck (Basic Lint)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          shellcheck safeCopy.sh || true   # bei Anfängern: nur Warnung
+
+      - name: Run simple tests
+        run: ./tests.sh
+
+      - name: Build artifact
+        run: |
+          mkdir -p dist
+          tar -czf dist/safeCopy.tar.gz safeCopy.sh .env tests.sh logs || true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: safeCopy
+          path: dist/safeCopy.tar.gz
+
