@@ -1,0 +1,4 @@
+2025-10-08 10:39:42 INFO Backup start testspace/src -> testspace/dst/backup_2025-10-08_10-39-42.tar.gz
+2025-10-08 10:39:42 INFO Backup ok testspace/dst/backup_2025-10-08_10-39-42.tar.gz
+2025-10-08 10:39:42 INFO Restore start testspace/dst/backup_2025-10-08_10-39-42.tar.gz -> testspace/restore
+2025-10-08 10:39:42 INFO Restore ok testspace/restore
